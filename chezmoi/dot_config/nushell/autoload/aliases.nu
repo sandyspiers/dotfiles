@@ -8,3 +8,10 @@ alias lg = lazygit
 alias t = tmux-project  # one session per project; ~/.local/bin/tmux-project
 alias g = glow
 def pr [] { ps | where status =~ Running | sort-by cpu }
+
+# Pick a running tmux session from outside tmux, via a throwaway picker session
+# that tmux destroys once you switch away (on cancel, detach with M-d)
+def ts [] {
+    let name = 'session_picker'
+    ^tmux new -s $name ';' set destroy-unattached on ';' choose-tree -Zs -f $"#{!=:#{session_name},($name)}"
+}

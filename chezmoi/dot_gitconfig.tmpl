@@ -17,6 +17,22 @@
 
 [alias]
 	root = rev-parse --show-toplevel
+	s = status -sb
+	st = status -sb
+	a = add
+	d = diff
+	c = commit
+	aa = add --all
+	cm = commit -m
+	ca = commit --amend --no-edit
+	ds = diff --staged
+	lg = log --oneline --graph --decorate -20
+	lga = log --oneline --graph --decorate --all
+	sw = switch
+	br = branch
+	ps = push
+	pl = pull
+	sp = stash pop
 
 {{ if ne .chezmoi.os "windows" -}}
 [interactive]

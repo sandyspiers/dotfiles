@@ -4,6 +4,7 @@ alias ex = exit
 alias l = ls -a
 alias cm = chezmoi
 alias cma = chezmoi apply
+alias cl = claude
 alias x = xdg-open
 alias lg = lazygit
 alias t = tmux-project  # one session per project; ~/.local/bin/tmux-project

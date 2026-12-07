@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Claude Code status line, shared by all accounts (cl / clw):
+#   user@host | account email | model | ctx % | session cost
+# Account comes from the active config dir, so each account labels itself.
+input=$(cat)
+
+cfg="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.claude.json"
+[ -f "$cfg" ] || cfg="$HOME/.claude.json"
+email=$(jq -r '.oauthAccount.emailAddress // "unknown"' "$cfg" 2>/dev/null)
+
+# Colour the account so it is obvious at a glance: work = bold magenta, other = green
+case "${CLAUDE_CONFIG_DIR:-}" in
+  *claude-work*) colour=$'\e[1;35m' ;;
+  *)             colour=$'\e[32m' ;;
+esac
+email="${colour}${email}"$'\e[0m'
+
+echo "$input" | jq -r \
+  --arg uh "$(whoami)@${HOSTNAME:-$(cat /etc/hostname 2>/dev/null)}" \
+  --arg email "$email" '
+  def cents: (. * 100 | round) as $c
+    | "\($c / 100 | floor).\(($c % 100) | tostring | if length < 2 then "0" + . else . end)";
+  [ $uh,
+    $email,
+    (.model.display_name // "?"),
+    "ctx \((.context_window.used_percentage // 0) | floor)%",
+    "$\((.cost.total_cost_usd // 0) | cents)"
+  ] | join(" | ")'

@@ -10,6 +10,7 @@ alias lg = lazygit
 alias t = tmux-project  # one session per project; ~/.local/bin/tmux-project
 alias g = git  # git aliases live in ~/.gitconfig
 alias md = glow
+alias t2 = tree -L 2
 def pr [] { ps | where status =~ Running | sort-by cpu }
 
 # Pick a running tmux session from outside tmux, via a throwaway picker session

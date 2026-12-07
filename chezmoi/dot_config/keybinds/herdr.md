@@ -35,7 +35,7 @@ tabs     M-i / M-o      previous / next   (M-I / M-O move the tab)
 | `M-x` | Close pane | `M-z` | Zoom pane |
 | `M-c` | New tab | `M-q` | Close tab |
 | `M-r` | Rename tab | `M-/` | Copy mode |
-| `M-d` | Detach (`herdr` reattaches) | | |
+| `M-d` | Detach (`herdr` reattaches) | `M-b` | Toggle sidebar |
 
 ## Manage (`M-;`, then key): lowercase space, uppercase worktree
 
@@ -46,7 +46,7 @@ tabs     M-i / M-o      previous / next   (M-I / M-O move the tab)
 | `$` | Rename space | `P` | Rename pane (name the agent) |
 | `r` | Resize mode (then `hjkl`) | `e` | Scrollback in `$EDITOR` |
 | `R` | Reload config | `?` | All keys |
-| `,` | Settings | `B` | Toggle sidebar |
+| `,` | Settings | | |
 
 ## Tools (`M-f`, then key)
 

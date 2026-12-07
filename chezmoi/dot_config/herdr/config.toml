@@ -74,7 +74,7 @@ resize_mode = "prefix+r"
 reload_config = "prefix+shift+r"
 help = "prefix+shift+slash"         # ?
 settings = "prefix+comma"
-toggle_sidebar = "prefix+shift+b"
+toggle_sidebar = "alt+b"            # shell loses M-b word-back; use Ctrl+arrows
 
 # Defaults that would shadow the M-f runners below
 cycle_pane_next = ""

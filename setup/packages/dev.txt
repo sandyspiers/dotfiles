@@ -20,6 +20,7 @@ btop
 
 # editors / navigation
 tmux
+herdr
 yazi
 glow
 
@@ -45,6 +46,9 @@ mdformat-front-matters-git
 lazygit
 git-delta
 github-cli
+
+# ai agents (herdr hosts them; see editors / navigation)
+claude-code
 
 # runtimes & package managers
 nodejs

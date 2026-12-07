@@ -1,0 +1,62 @@
+#!/usr/bin/env nu
+
+# herdr twin of tmux-project: one workspace per project, labelled after its
+# root (the git top level, else the directory) and started there.
+# Focuses the workspace if it exists, else creates it. Outside herdr, attaches.
+#
+# Usage:
+#   herdr-project              # project containing the current directory
+#   herdr-project vesopt       # zoxide query (or a path; a file uses its directory)
+#   herdr-project --pick       # choose a project with fzf (herdr: M-f p)
+
+# Projects offered by --pick
+def projects [] {
+    glob $"($env.HOME)/files/*/*" --no-file
+    | append $"($env.HOME)/.local/share/chezmoi"
+}
+
+def pick [] {
+    let home = $env.HOME
+    let choice = projects
+        | each { str replace $home "~" }
+        | str join "\n"
+        | ^fzf --prompt "project> "
+        | complete
+    if $choice.exit_code != 0 { exit 0 }  # cancelled
+    $choice.stdout | str trim | path expand
+}
+
+def resolve [query: list<string>] {
+    if ($query | is-empty) { return $env.PWD }
+    if ($query | length) == 1 {
+        let p = $query.0 | path expand
+        match ($p | path type) {
+            dir => { return $p }
+            file => { return ($p | path dirname) }  # e.g. hovered in yazi
+        }
+    }
+    let found = ^zoxide query -- ...$query | complete
+    if $found.exit_code != 0 {
+        error make --unspanned { msg: $"no zoxide match for: ($query | str join ' ')" }
+    }
+    $found.stdout | str trim
+}
+
+def main [
+    ...query: string  # zoxide keywords or a path; default: current directory
+    --pick            # choose from ~/files/*/* with fzf
+] {
+    let dir = if $pick { pick } else { resolve $query }
+    let top = ^git -C $dir rev-parse --show-toplevel | complete
+    let root = if $top.exit_code == 0 { $top.stdout | str trim } else { $dir }
+    let name = $root | path basename
+
+    let existing = ^herdr workspace list | from json | get result.workspaces
+        | where label == $name
+    if ($existing | is-empty) {
+        ^herdr workspace create --cwd $root --label $name --focus | ignore
+    } else {
+        ^herdr workspace focus $existing.0.workspace_id | ignore
+    }
+    if ($env.HERDR_ENV? != "1") { ^herdr }
+}

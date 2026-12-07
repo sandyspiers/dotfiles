@@ -7,6 +7,7 @@ alias cma = chezmoi apply
 alias x = xdg-open
 alias lg = lazygit
 alias t = tmux-project  # one session per project; ~/.local/bin/tmux-project
+alias h = herdr-project  # one herdr space per project; ~/.local/bin/herdr-project
 alias g = git  # git aliases live in ~/.gitconfig
 alias md = glow
 alias t2 = tree -L 2

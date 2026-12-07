@@ -1,0 +1,146 @@
+# herdr: terminal workspace manager for AI coding agents
+# Defaults: herdr --default-config | Apply: herdr server reload-config (or M-; R)
+# Agent-first keymap, Alt+key with no prefix for everyday actions.
+# Right hand moves: M-hjkl panes, M-J/M-K spaces (down/up the sidebar),
+#   M-n/M-p agents (next/previous), M-i/M-o tabs.
+# Left hand acts and picks (M-g agents, M-w spaces, M-t worktrees).
+# M-; manages (lowercase = space, uppercase = worktree), M-f launches tools;
+# both are herdr's one prefix mode, so their keys must not overlap.
+# Sheet: ~/.config/keybinds/herdr.md
+onboarding = false
+
+[theme]
+name = "dracula"
+auto_switch = false
+
+[terminal]
+default_shell = "nu"  # $SHELL is bash; match tmux's default-shell
+new_cwd = "follow"    # like -c "#{pane_current_path}"
+
+[keys]
+prefix = ["alt+semicolon", "alt+f"]
+
+# Agents: the main way around
+next_agent = "alt+n"
+previous_agent = "alt+p"
+focus_agent = "alt+1..9"            # agent N, in sidebar order
+open_notification_target = "alt+a"  # jump to the agent that needs you
+goto = "alt+g"                      # agent/terminal picker: / search, b w i d filter
+
+# Panes (nvim splits use C-h/j/k/l)
+focus_pane_left = "alt+h"
+focus_pane_down = "alt+j"
+focus_pane_up = "alt+k"
+focus_pane_right = "alt+l"
+split_horizontal = "alt+s"          # vim C-w s
+split_vertical = "alt+v"            # vim C-w v
+close_pane = "alt+x"
+zoom = "alt+z"
+copy_mode = "alt+slash"             # as tmux M-/
+edit_scrollback = "prefix+e"        # scrollback in $EDITOR
+rename_pane = "prefix+shift+p"      # name agents so the sidebar reads well
+
+# Tabs: secondary in herdr, numbers live behind the prefix
+new_tab = "alt+c"
+previous_tab = "alt+i"
+next_tab = "alt+o"
+rename_tab = "alt+r"
+close_tab = "alt+q"
+switch_tab = "prefix+1..9"
+move_tab_previous = "alt+shift+i"
+move_tab_next = "alt+shift+o"
+
+# Workspaces (one per project or worktree)
+workspace_picker = "alt+w"          # space picker
+# In M-w navigation: j/k move between spaces, J/K and h/l between panes
+navigate_workspace_down = "j"
+navigate_workspace_up = "k"
+navigate_pane_down = "shift+j"
+navigate_pane_up = "shift+k"
+next_workspace = "alt+shift+j"     # down the sidebar
+previous_workspace = "alt+shift+k" # up the sidebar
+detach = "alt+d"
+new_workspace = "prefix+n"
+close_workspace = "prefix+x"
+rename_workspace = "prefix+shift+4"  # $
+
+# Worktrees: give an agent its own branch and checkout
+new_worktree = "prefix+shift+n"
+open_worktree = "alt+t"             # worktree picker (this repo)
+remove_worktree = "prefix+shift+x"
+
+# Other prefix ops
+resize_mode = "prefix+r"
+reload_config = "prefix+shift+r"
+help = "prefix+shift+slash"         # ?
+settings = "prefix+comma"
+toggle_sidebar = "prefix+shift+b"
+
+# Defaults that would shadow the M-f runners below
+cycle_pane_next = ""
+cycle_pane_previous = ""
+
+# Floating runners (M-f then key), in the focused pane's directory
+[[keys.command]]
+key = "prefix+g"
+type = "popup"
+command = "lazygit"
+width = "90%"
+height = "90%"
+
+[[keys.command]]
+key = "prefix+b"
+type = "popup"
+command = "btop"
+width = "90%"
+height = "90%"
+
+[[keys.command]]
+key = "prefix+y"
+type = "popup"
+command = "yazi"
+width = "90%"
+height = "90%"
+
+[[keys.command]]
+key = "prefix+t"
+type = "popup"
+command = "fzf-tail"
+width = "90%"
+height = "90%"
+
+[[keys.command]]
+key = "prefix+s"
+type = "popup"
+command = "nu"
+width = "80%"
+height = "80%"
+
+[[keys.command]]
+key = "prefix+k"
+type = "popup"
+command = "glow -t -w 0 ~/.config/keybinds"
+width = "90%"
+height = "90%"
+
+[[keys.command]]
+key = "prefix+p"
+type = "popup"
+command = "herdr-project --pick"
+width = "60%"
+height = "60%"
+
+[ui]
+accent = "#bd93f9"              # dracula purple, as tmux popup borders
+tab_bar_position = "bottom"     # where the tmux status bar was
+prompt_new_tab_name = false     # M-c makes a tab at once, like tmux
+pane_outer_borders = false      # tmux-style splitters
+pane_gaps = false
+agent_panel_sort = "priority"   # agents needing you first, so M-1 is usually it
+hide_tab_bar_when_single_tab = true
+status_indicators = "symbols"   # blocked/working/done differ by shape, not just colour
+show_agent_labels_on_pane_borders = true
+tab_bar_right = [{ type = "datetime" }]
+
+[ui.toast]
+delivery = "herdr"

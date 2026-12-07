@@ -48,6 +48,17 @@ install_tpm() {
     "$HOME/.tmux/plugins/tpm/bin/install_plugins"
 }
 
+setup_herdr() {
+    # herdr's Claude hook (agent session restore), once per Claude account:
+    # personal ~/.claude (cl) and work ~/.claude-work (clw). herdr needs the
+    # dir to exist; making it before first login is fine, claude fills it in.
+    log "Installing herdr Claude integration..."
+    for d in "$HOME/.claude" "$HOME/.claude-work"; do
+        mkdir -p "$d"
+        CLAUDE_CONFIG_DIR="$d" herdr integration install claude
+    done
+}
+
 create_dirs() {
     log "Creating ~/files/ directories..."
     for d in admin forks tools research projects scratch; do
@@ -93,6 +104,7 @@ export PATH="$HOME/.local/bin:$PATH"
 
 bootstrap
 setup_dotfiles
+setup_herdr
 install_tpm
 create_dirs
 setup_ssh_agent

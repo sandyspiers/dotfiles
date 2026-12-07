@@ -26,6 +26,16 @@
 | `<leader>n` | Notification history (missed a message?) |
 | `<leader>sR` | Resume the last picker |
 
+## Folding
+
+| Key | Does |
+|-----|------|
+| `zF` | Fold every function (methods too), leave everything else open |
+| `zR` | Open all folds |
+| `za` / `zA` | Toggle fold under cursor / and everything inside it |
+| `zj` / `zk` | Next / previous fold |
+| `]f` / `[f` | Next / previous function: after `zF`, hop names then `za` |
+
 ## Learning loop
 
 1. Doing something the slow way? Press `Space` and browse, or `<leader>sk` and describe it.

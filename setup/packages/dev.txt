@@ -2,9 +2,11 @@
 curl
 git
 openssh
+rsync
 nushell
 fish
 less
+wget
 xdg-utils
 wl-clipboard
 
@@ -15,6 +17,7 @@ fzf
 bat
 fd
 ripgrep
+tree
 fastfetch
 btop
 
@@ -27,6 +30,7 @@ glow
 # yazi previews
 jq
 7zip
+unzip
 poppler
 
 # neovim + lsp / formatters

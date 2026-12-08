@@ -138,6 +138,7 @@ pane_outer_borders = false      # tmux-style splitters
 pane_gaps = false
 agent_panel_sort = "priority"   # agents needing you first, so M-1 is usually it
 hide_tab_bar_when_single_tab = true
+host_cursor = "native"          # auto draws its own cursor on WSL, which hides nvim's bar cursor
 status_indicators = "symbols"   # blocked/working/done differ by shape, not just colour
 show_agent_labels_on_pane_borders = true
 tab_bar_right = [{ type = "datetime" }]

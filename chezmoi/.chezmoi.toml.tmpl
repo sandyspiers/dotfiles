@@ -1,0 +1,6 @@
+{{- /* Asked once at `chezmoi init`. Defaults to false (unattended: chezmoi init --promptDefaults);
+       to change it: chezmoi init --promptBool "is this a workstation=true" */ -}}
+{{- $workstation := promptBoolOnce . "workstation" "is this a workstation" false -}}
+
+[data]
+    workstation = {{ $workstation }}
